@@ -13,6 +13,7 @@ namespace GymManagment.DAL.Context
                 "TrustServerCertificate = true");
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
+
         {
             modelBuilder.ApplyConfiguration(new planConfg());
         }
