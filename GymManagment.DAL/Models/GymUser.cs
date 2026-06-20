@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace GymManagment.DAL.Models
 {
-    public class GymUser:BaseClass
+    public abstract class GymUser:BaseClass
     {
         public string Name{ get; set; }
         public string Email{ get; set; }
@@ -21,7 +21,7 @@ namespace GymManagment.DAL.Models
         [Owned]
         public class address
         {
-            public string buildingNo { get; set; } = default!;
+            public int buildingNo { get; set; } = default!;
             public string street { get; set; } = default!;
             public string city { get; set; } = default!;
         }

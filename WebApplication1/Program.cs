@@ -1,6 +1,9 @@
+using GymManagment.Bll.Services.Classes;
+using GymManagment.Bll.Services.Interfaces;
 using GymManagment.DAL.Context;
 using GymManagment.DAL.Reposiitories.Classes;
 using GymManagment.DAL.Reposiitories.interfaces;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,10 +19,13 @@ namespace WebApplication1
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddScoped<IPlanrepository, PlanReporsitory>();//Dependancy inj
+            builder.Services.AddScoped<ImemberService, MemberService>();//Dependancy inj
+            builder.Services.AddScoped(typeof(IgenericRepository<>), typeof(GenaricRepository<>));//Dependancy inj
             builder.Services.AddDbContext<GymDbContext>(options => {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

@@ -11,6 +11,8 @@ namespace GymManagment.DAL.Models
     {
 
     //Hire date == createdat  of base class
-    public Speciallity Speciallity { get; set; } 
+    public Speciallity Speciallity { get; set; }
+
+        public ICollection<Session> sessions { get; set; }
     }
 }
